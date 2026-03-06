@@ -469,6 +469,60 @@
     @media (max-width: 560px) {
       .skills-layout { grid-template-columns: 1fr; }
     }
+
+    /* ── VIEW PROJECTS BUTTON (Webizz card) ── */
+    .view-projects-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.6rem;
+      padding: 1.1rem 1.5rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--teal-mid);
+      background: linear-gradient(135deg, var(--teal-light) 0%, transparent 100%);
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .view-projects-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--teal) 0%, #0a7d73 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .view-projects-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(13,148,136,0.25); border-color: var(--teal); }
+    .view-projects-btn:hover::after { opacity: 1; }
+    .vpb-emoji { font-size: 2rem; position: relative; z-index: 1; transition: transform 0.35s ease; }
+    .view-projects-btn:hover .vpb-emoji { transform: scale(1.25) rotate(-8deg); }
+    .vpb-body { flex: 1; position: relative; z-index: 1; }
+    .vpb-title { font-size: 1rem; font-weight: 700; color: var(--teal); letter-spacing: 0.01em; transition: color 0.3s; }
+    .view-projects-btn:hover .vpb-title { color: #fff; }
+    .vpb-sub { font-size: 0.75rem; color: var(--ink2); margin-top: 0.15rem; transition: color 0.3s; }
+    .view-projects-btn:hover .vpb-sub { color: rgba(255,255,255,0.75); }
+    .vpb-arrow {
+      position: relative; z-index: 1;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--teal-light);
+      border: 1.5px solid var(--teal-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--teal);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+    .view-projects-btn:hover .vpb-arrow { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); color: #fff; transform: translateX(4px); }
+
+    [data-theme="dark"] .view-projects-btn { border-color: rgba(0,212,106,0.28); background: linear-gradient(135deg, rgba(0,212,106,0.10) 0%, transparent 100%); }
+    [data-theme="dark"] .view-projects-btn::after { background: linear-gradient(135deg, #00D46A 0%, #00a854 100%); }
+    [data-theme="dark"] .view-projects-btn:hover { box-shadow: 0 12px 36px rgba(0,212,106,0.28); }
+    [data-theme="dark"] .vpb-title { color: #00D46A; }
+    [data-theme="dark"] .view-projects-btn:hover .vpb-title { color: #1A1A2E; }
+    [data-theme="dark"] .view-projects-btn:hover .vpb-sub { color: rgba(26,26,46,0.8); }
+    [data-theme="dark"] .vpb-arrow { background: rgba(0,212,106,0.12); border-color: rgba(0,212,106,0.28); color: #00D46A; }
+    [data-theme="dark"] .view-projects-btn:hover .vpb-arrow { color: #1A1A2E; }
+
   </style>
 </head>
 <body>
@@ -487,7 +541,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="mailto:ganeshaware18@gmail.com" class="nav-cta">Hire Me →</a>
+    <a href="/cdn-cgi/l/email-protection#0562646b60766d6472647760343d456268646c692b666a68" class="nav-cta">Hire Me →</a>
   </nav>
 
   <!-- HERO -->
@@ -513,11 +567,11 @@
         </div>
         <div class="hero-meta-item">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          ganeshaware18@gmail.com
+          <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="87e0e6e9e2f4efe6f0e6f5e2b6bfc7e0eae6eeeba9e4e8ea">[email&#160;protected]</a>
         </div>
       </div>
       <div class="hero-actions">
-        <a href="mailto:ganeshaware18@gmail.com" class="btn btn-primary">Get in Touch →</a>
+        <a href="/cdn-cgi/l/email-protection#d3b4b2bdb6a0bbb2a4b2a1b6e2eb93b4beb2babffdb0bcbe" class="btn btn-primary">Get in Touch →</a>
         <a href="https://linkedin.com/in/ganeshaware" target="_blank" class="btn btn-outline">LinkedIn</a>
         <a href="https://github.com/ganeshaware18" target="_blank" class="btn btn-outline">
           <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
@@ -704,6 +758,17 @@
               <span class="tag">Performance Optimization</span>
               <span class="tag">Client Communication</span>
             </div>
+
+            <!-- Catchy Projects Button -->
+            <a href="projects.html" target="_blank" class="view-projects-btn">
+              <span class="vpb-emoji">🌐</span>
+              <div class="vpb-body">
+                <div class="vpb-title">View All 100+ WordPress Projects</div>
+                <div class="vpb-sub">Browse every site I built · Opens in new tab</div>
+              </div>
+              <div class="vpb-arrow">→</div>
+            </a>
+
           </div>
         </div>
 
@@ -846,9 +911,9 @@
           <h2>Let's <em style="font-style:italic;color:var(--teal)">connect</em></h2>
           <p>Whether you have an opportunity, a collaboration in mind, or simply want to talk tech — I'm always up for a good conversation. Drop me a message!</p>
           <div class="contact-links">
-            <a href="mailto:ganeshaware18@gmail.com" class="c-link primary">
+            <a href="/cdn-cgi/l/email-protection#b7d0d6d9d2c4dfd6c0d6c5d2868ff7d0dad6dedb99d4d8da" class="c-link primary">
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              ganeshaware18@gmail.com
+              <span class="__cf_email__" data-cfemail="593e38373c2a31382e382b3c6861193e34383035773a3634">[email&#160;protected]</span>
             </a>
             <a href="https://linkedin.com/in/ganeshaware" target="_blank" class="c-link">
               <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -873,7 +938,7 @@
     <p>Designed &amp; built with care · <span>Ganesh Aware</span> · Nashik, Maharashtra · 2025</p>
   </footer>
 
-  <script>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
     // ── Custom cursor ──
     const dot = document.getElementById('cursorDot');
     const ring = document.getElementById('cursorRing');
@@ -901,9 +966,26 @@
 
     // ── Scroll reveal ──
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Work section switcher ──
+    function switchJob(index) {
+      document.querySelectorAll('.company-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.job-detail').forEach((panel, i) => panel.classList.toggle('active', i === index));
+    }
+
+    // ── Dark / Light mode ──
+    const toggleBtn = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) html.setAttribute('data-theme', saved);
+    toggleBtn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
   </script>
 </body>
 </html>
