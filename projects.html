@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WordPress Projects — Ganesh Aware</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #fafaf8;
+      --bg2:      #f2efe9;
+      --surface:  #ffffff;
+      --ink:      #18181b;
+      --ink2:     #52525b;
+      --accent:   #0d9488;
+      --acc-lt:   #e6f7f5;
+      --acc-md:   #99e6df;
+      --border:   #e4e0d8;
+      --serif:    'Playfair Display', serif;
+      --sans:     'Outfit', sans-serif;
+      --sh:       0 4px 20px rgba(0,0,0,0.07);
+      --sh-lg:    0 16px 40px rgba(0,0,0,0.12);
+    }
+    [data-theme="dark"] {
+      --bg:       #1A1A2E;
+      --bg2:      #16213E;
+      --surface:  #1E2A45;
+      --ink:      #E2E8F0;
+      --ink2:     #94A3B8;
+      --accent:   #00D46A;
+      --acc-lt:   rgba(0,212,106,0.12);
+      --acc-md:   rgba(0,212,106,0.25);
+      --border:   rgba(255,255,255,0.08);
+      --sh:       0 4px 24px rgba(0,0,0,0.4);
+      --sh-lg:    0 20px 50px rgba(0,0,0,0.6);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); min-height: 100vh; transition: background 0.4s, color 0.4s; }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(250,250,248,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    [data-theme="dark"] .topbar { background: rgba(26,26,46,0.92); border-bottom-color: rgba(255,255,255,0.06); }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .85rem; font-weight: 500; color: var(--ink2);
+      text-decoration: none; transition: color .2s;
+      background: none; border: none; cursor: pointer; font-family: var(--sans);
+    }
+    .back-btn:hover { color: var(--accent); }
+    .topbar-title { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+    .topbar-title span { color: var(--accent); }
+
+    /* toggle */
+    .theme-toggle { position:relative; width:50px; height:27px; background:#dde1e8; border-radius:100px; border:none; cursor:pointer; padding:0; transition:background .4s; box-shadow:inset 0 1px 3px rgba(0,0,0,.12); }
+    [data-theme="dark"] .theme-toggle { background: linear-gradient(135deg,#0F3460,#16213E); box-shadow:inset 0 1px 4px rgba(0,0,0,.5),0 0 12px rgba(0,212,106,.18); }
+    .toggle-thumb { position:absolute; top:3px; left:3px; width:21px; height:21px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; font-size:12px; pointer-events:none; transition:transform .38s cubic-bezier(.34,1.56,.64,1),background .4s; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+    [data-theme="dark"] .toggle-thumb { transform:translateX(23px); background:linear-gradient(135deg,#1A1A2E,#0F3460); }
+    .sun-icon{display:block;} .moon-icon{display:none;}
+    [data-theme="dark"] .sun-icon{display:none;} [data-theme="dark"] .moon-icon{display:block;}
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, var(--acc-lt) 0%, var(--bg) 60%);
+      padding: 4rem 4rem 3rem;
+      position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    [data-theme="dark"] .hero { background: linear-gradient(135deg, rgba(0,212,106,0.08) 0%, #1A1A2E 60%); }
+    .hero-glow {
+      position: absolute; right: -100px; top: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, var(--acc-lt) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    [data-theme="dark"] .hero-glow { background: radial-gradient(circle, rgba(0,212,106,0.12) 0%, transparent 70%); }
+    .hero-inner { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; }
+    .hero-eyebrow::before { content:''; width:28px; height:2px; background:var(--accent); display:block; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; margin-bottom: 1rem; }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-desc { font-size: 1rem; color: var(--ink2); max-width: 540px; line-height: 1.75; margin-bottom: 2rem; }
+    .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .hstat { text-align: center; }
+    .hstat .num { font-family: var(--serif); font-size: 2rem; color: var(--accent); line-height: 1; }
+    .hstat .lbl { font-size: .72rem; color: var(--ink2); margin-top: .2rem; font-weight: 500; letter-spacing: .04em; }
+
+    /* ── SEARCH + FILTER BAR ── */
+    .controls {
+      max-width: 1080px; margin: 0 auto;
+      padding: 2rem 4rem 0;
+      display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+    }
+    .search-box {
+      display: flex; align-items: center; gap: .6rem;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: .6rem 1rem;
+      flex: 1; min-width: 200px; max-width: 360px;
+      transition: border-color .2s, background .4s;
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    [data-theme="dark"] .search-box { background: #1E2A45; border-color: rgba(255,255,255,.08); }
+    .search-box svg { color: var(--ink2); flex-shrink: 0; }
+    .search-box input { border: none; outline: none; background: transparent; font-family: var(--sans); font-size: .88rem; color: var(--ink); width: 100%; }
+    .search-box input::placeholder { color: var(--ink2); }
+    .count-badge {
+      font-size: .78rem; font-weight: 600; color: var(--accent);
+      background: var(--acc-lt); border: 1px solid var(--acc-md);
+      padding: .3rem .9rem; border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── GRID ── */
+    .grid-wrap { max-width: 1080px; margin: 0 auto; padding: 2rem 4rem 5rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .proj-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.2rem 1.4rem;
+      display: flex; flex-direction: column; gap: .6rem;
+      box-shadow: var(--sh);
+      transition: transform .22s, box-shadow .22s, border-color .22s, background .4s;
+      position: relative; overflow: hidden;
+      text-decoration: none;
+    }
+    .proj-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%; background: var(--accent);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform .25s ease;
+    }
+    .proj-card:hover { transform: translateY(-4px); box-shadow: var(--sh-lg); border-color: var(--acc-md); }
+    .proj-card:hover::before { transform: scaleY(1); }
+    [data-theme="dark"] .proj-card { background: #1E2A45; border-color: rgba(255,255,255,.07); }
+    [data-theme="dark"] .proj-card:hover { border-color: rgba(0,212,106,.30); box-shadow: 0 10px 40px rgba(0,0,0,.45), 0 0 0 1px rgba(0,212,106,.12); }
+    .proj-favicon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--acc-lt); display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700; color: var(--accent);
+      font-family: var(--serif); flex-shrink: 0;
+      border: 1px solid var(--acc-md);
+      transition: background .4s;
+    }
+    .proj-top { display: flex; align-items: center; gap: .7rem; }
+    .proj-domain { font-size: .88rem; font-weight: 600; color: var(--ink); line-height: 1.2; transition: color .2s; }
+    .proj-card:hover .proj-domain { color: var(--accent); }
+    .proj-tld { font-size: .7rem; color: var(--ink2); font-weight: 400; }
+    .proj-visit {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .72rem; font-weight: 500; color: var(--accent);
+      margin-top: .2rem; opacity: 0; transform: translateY(4px);
+      transition: opacity .2s, transform .2s;
+    }
+    .proj-card:hover .proj-visit { opacity: 1; transform: translateY(0); }
+
+    /* no results */
+    .no-results { text-align: center; padding: 4rem 2rem; color: var(--ink2); display: none; }
+    .no-results.show { display: block; }
+    .no-results p { font-size: 1rem; margin-top: .5rem; }
+
+    @media (max-width: 768px) {
+      .topbar { padding: 1rem 1.5rem; }
+      .hero, .controls, .grid-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .hero { padding-top: 2.5rem; padding-bottom: 2rem; }
+      .projects-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <a href="index.html" class="back-btn">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back to Portfolio
+    </a>
+    <div class="topbar-title">Ganesh<span>.</span> Projects</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <span class="toggle-thumb">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">WordPress Portfolio</div>
+      <h1>Sites I've <em>built</em></h1>
+      <p class="hero-desc">A collection of 100+ WordPress websites delivered during my tenure at Webizz Technosoft Solutions — spanning businesses across Australia, India, UK and beyond.</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="num">100+</div><div class="lbl">Websites Delivered</div></div>
+        <div class="hstat"><div class="num">5</div><div class="lbl">Years Experience</div></div>
+        <div class="hstat"><div class="num">10+</div><div class="lbl">Industries Served</div></div>
+        <div class="hstat"><div class="num">4</div><div class="lbl">Countries</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH + COUNT -->
+  <div class="controls">
+    <div class="search-box">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by domain name..." autocomplete="off"/>
+    </div>
+    <div class="count-badge" id="countBadge">99 sites</div>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid-wrap">
+    <div class="projects-grid" id="projectsGrid"></div>
+    <div class="no-results" id="noResults">
+      <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 1rem;display:block;color:var(--ink2)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <p>No sites found matching your search.</p>
+    </div>
+  </div>
+
+  <script>
+    // ── Theme toggle ──
+    const btn = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) html.setAttribute('data-theme', saved);
+    btn.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // ── All domains ──
+    const domains = [
+      "intentsecurity.co.uk","urbanpots.com.au","embroidyou.com","skips2u.com.au",
+      "boemo.com.au","jdouglasedwards.com.au","cheekybots.com.au","permrecruit.com.au",
+      "xedlights.com.au","metoptix.com.au","ozenergygroup.com.au","247energygroup.com.au",
+      "rejuvefitness.com.au","fpconnexion.com.au","telemarketingservices.net.au",
+      "lendingconnect.com.au","cadcleaning.com.au","donerightppr.com.au",
+      "westernmigration.com.au","sassykinks.com.au","soniapallett.com.au",
+      "valueplanning.com.au","prsholidayplanners.co.uk","zhamber.com","justtintwa.com.au",
+      "planningreports.com.au","murrayhavenhomes.com","cryptocrunch.in",
+      "aquasplashlearntoswim.com.au","winrecruitment.com.au","bluecrossanimals.org.au",
+      "bigchiefcreative.com.au","quickpackaustralia.com.au","australboarding.com.au",
+      "beachfishingandcampingadventures.com.au","ozwellinternational.com.au",
+      "thebenefitsofmentalillness.news","karunanursingschool.org","smytype.com.au",
+      "onlinetilingtools.com.au","dreamstonewines.com.au","wildboarsheds.com",
+      "bsalonsupplies.com.au","kthelps.com.au","chillways.com","leadingedgesafety.com.au",
+      "nitemagic.com.au","kthelps.com","egallery.in","libratrailers.com.au",
+      "visionfirstsurgery.com.au","calconstructions.com.au","globalsafetytrainers.com",
+      "beautybacklash.com","bohemianracing.com.au","thingsthatreallyhelp.com",
+      "nssnewcastlesecurity.com.au","audinos.com.au","ibooksaccounting.com.au",
+      "maulifoods.com","amarizayn.com.au","camdenwritersinc.com.au","yourdivinesoul.com.au",
+      "sunshinehypnotherapy.com.au","smallcrowd360.com","bradysinstallation.com",
+      "bradysinstallations.com.au","bellafigurainteriordesign.com.au","maternalbloom.com.au",
+      "jan-pro.com.au","candidwedding.co.in","africancurio.com","mitax.net.au",
+      "paragonrecruitmentgroup.com.au","krazykoala.com.au","greensboroughaccountants.com.au",
+      "polytechglass.com.au","disabilitydavidparker.com.au","hautefeline.com",
+      "bestfineart.com.au","buyfiji.com","craftbeerfamily.com.au","therenegadegroup.com.au",
+      "attu.com.au","nhbridalboutique.com","twolads.com.au","femininitea.com.au",
+      "melleo.design","delightfulevents.net.au","flowerswithstyle.com.au",
+      "adelaidepropertypeople.com.au","tradingbluelakes.com.au","accessmysuper.com.au",
+      "kfpbank.com.au","meditex.com.au","strettonwealth.com.au","managemycar.net",
+      "watchmarketplace.com.au","saltcommunity.com","djbconsultinggroup.com",
+      "findmeout.in","readerspoint.in","livinglifeimagined1.com","bodylineuk.com"
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    const searchInput = document.getElementById('searchInput');
+    const countBadge = document.getElementById('countBadge');
+    const noResults = document.getElementById('noResults');
+
+    function getInitial(domain) {
+      return domain.charAt(0).toUpperCase();
+    }
+
+    function getTLD(domain) {
+      const parts = domain.split('.');
+      return parts.length >= 2 ? '.' + parts.slice(1).join('.') : '';
+    }
+
+    function getBaseName(domain) {
+      return domain.split('.')[0];
+    }
+
+    function getFlag(domain) {
+      if (domain.endsWith('.com.au') || domain.endsWith('.net.au') || domain.endsWith('.org.au')) return '🇦🇺';
+      if (domain.endsWith('.co.uk') || domain.endsWith('.co.uk')) return '🇬🇧';
+      if (domain.endsWith('.in') || domain.endsWith('.co.in') || domain.endsWith('.org.in')) return '🇮🇳';
+      if (domain.endsWith('.co.nz')) return '🇳🇿';
+      return '🌐';
+    }
+
+    function renderCards(list) {
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        noResults.classList.add('show');
+        countBadge.textContent = '0 sites';
+        return;
+      }
+      noResults.classList.remove('show');
+      countBadge.textContent = `${list.length} site${list.length !== 1 ? 's' : ''}`;
+      list.forEach((domain, i) => {
+        const href = domain.startsWith('http') ? domain : `https://${domain}`;
+        const base = getBaseName(domain);
+        const tld = getTLD(domain);
+        const flag = getFlag(domain);
+        const card = document.createElement('a');
+        card.className = 'proj-card';
+        card.href = href;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.style.animationDelay = `${(i % 20) * 0.03}s`;
+        card.innerHTML = `
+          <div class="proj-top">
+            <div class="proj-favicon">${getInitial(domain)}</div>
+            <div>
+              <div class="proj-domain">${base}<span class="proj-tld">${tld}</span></div>
+            </div>
+            <div style="margin-left:auto;font-size:1rem;">${flag}</div>
+          </div>
+          <div class="proj-visit">
+            Visit site
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // Initial render
+    renderCards(domains);
+
+    // Search
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.toLowerCase().trim();
+      if (!q) { renderCards(domains); return; }
+      renderCards(domains.filter(d => d.toLowerCase().includes(q)));
+    });
+  </script>
+</body>
+</html>
